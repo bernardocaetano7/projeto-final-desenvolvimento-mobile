@@ -8,6 +8,12 @@ import {
     ActivityIndicator
 } from 'react-native';
 import { useEffect, useState } from 'react';
+import { PressStart2P_400Regular, useFonts } from '@expo-google-fonts/press-start-2p';
+import { VT323_400Regular } from '@expo-google-fonts/vt323';
+import {
+    Silkscreen_400Regular,
+    Silkscreen_700Bold
+} from '@expo-google-fonts/silkscreen';
 
 export default function Detalhes({ route }: any) {
 
@@ -15,6 +21,12 @@ export default function Detalhes({ route }: any) {
 
     const [pokemon, setPokemon] = useState<any>(null);
     const [loading, setLoading] = useState(false);
+    const [fontsLoaded] = useFonts({
+        PressStart2P_400Regular,
+        VT323_400Regular,
+        Silkscreen_400Regular,
+        Silkscreen_700Bold
+    });
 
     async function buscarPokemon() {
         setLoading(true);
@@ -45,7 +57,11 @@ export default function Detalhes({ route }: any) {
             </View>
         );
     }
-
+    if (!fontsLoaded) {
+        return (<View style={styles.loading}>
+            <ActivityIndicator size="large" color="red" />
+        </View>);
+    }
     return (
         <View style={styles.container}>
 
@@ -59,33 +75,33 @@ export default function Detalhes({ route }: any) {
                 }}
                 style={styles.image}
             />
+            <View style={styles}>
+                <Text>ID: {pokemon.id}</Text>
 
-            <Text>ID: {pokemon.id}</Text>
+                <Text>
+                    Altura: {pokemon.height}
+                </Text>
 
-            <Text>
-                Altura: {pokemon.height}
-            </Text>
+                <Text>
+                    Peso: {pokemon.weight}
+                </Text>
 
-            <Text>
-                Peso: {pokemon.weight}
-            </Text>
+                <Text>
+                    Experiência Base: {pokemon.base_experience}
+                </Text>
 
-            <Text>
-                Experiência Base: {pokemon.base_experience}
-            </Text>
-
-            <Text>
-                Tipo: {pokemon.types
-                    .map((tipo: any) => tipo.type.name)
-                    .join(', ')}
-            </Text>
-
+                <Text>
+                    Tipo: {pokemon.types
+                        .map((tipo: any) => tipo.type.name)
+                        .join(', ')}
+                </Text>
+            
             <Text>
                 Habilidades: {pokemon.abilities
                     .map((habilidade: any) => habilidade.ability.name)
                     .join(', ')}
             </Text>
-
+</View>
             <StatusBar style="auto" />
         </View>
     );
@@ -95,20 +111,20 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         alignItems: 'center',
-        justifyContent: 'center',
-        padding: 20,
+        justifyContent: 'center'
     },
 
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        marginBottom: 15,
+        fontFamily: 'PressStart2P_400Regular'
     },
-
+    texto: {
+        fontFamily: 'PressStart2P_400Regular'
+    },
     image: {
-        width: 150,
-        height: 150,
-        marginBottom: 15,
+        width: 450,
+        height: 450,
     },
 
     loading: {
