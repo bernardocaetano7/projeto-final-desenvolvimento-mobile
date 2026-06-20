@@ -1,64 +1,63 @@
 import 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
-import { Button, FlatList, StyleSheet, Text, View, ActivityIndicator } from 'react-native';
+import {FlatList, StyleSheet, Text, View, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { useState, useEffect } from 'react';
-
 
 const url = 'https://pokeapi.co/api/v2/pokemon?limit=151';
 
-
-
 export default function Home({ navigation }: any) {
 
-    const [pokemon, setPokemon] = useState();
+    const [pokemon, setPokemon] = useState<any[]>([]);
     const [loading, setLoading] = useState(false);
 
     async function listarPokemons() {
         setLoading(true);
+
         try {
             const resposta = await fetch(url);
             const data = await resposta.json();
-            setPokemon(data.results)
+            setPokemon(data.results);
         } catch (erro) {
-            console.log('Erro: ', erro)
+            console.log('Erro: ', erro);
         } finally {
             setLoading(false);
         }
     }
 
     useEffect(() => {
-        listarPokemons()
-    }, [])
+        listarPokemons();
+    }, []);
 
     if (loading) {
         return (
             <View style={styles.loading}>
-                <ActivityIndicator size={"large"} color={"red"} />
+                <ActivityIndicator size="large" color="red" />
             </View>
-
-        )
+        );
     }
 
-
     return (
-
         <View style={styles.container}>
-            <Text style={styles.title}>Lista de Pokemons</Text>
+            <Text style={styles.title}>Lista de Pokémons</Text>
 
             <FlatList
-                nestedScrollEnabled
-                scrollEnabled
                 data={pokemon}
+                keyExtractor={(item) => item.url}
                 renderItem={({ item }) => (
-                    <View style={styles.card}>
-                        <Text> Nome: {item.name}</Text>
-                    </View>
-                )} keyExtractor={(pokemon) => pokemon.url} />
-
-            <Button
-                title="Ir para detalhes"
-                onPress={() => navigation.navigate('Detalhes')}
+                    <TouchableOpacity
+                        style={styles.card}
+                        onPress={() =>
+                            navigation.navigate('Detalhes', {
+                                nomePokemon: item.name,
+                            })
+                        }
+                    >
+                        <Text>Nome: {item.name}</Text>
+                        <Text> - Toque para ver detalhes</Text>
+                    </TouchableOpacity>
+                )}
             />
+
             <StatusBar style="auto" />
         </View>
     );
@@ -67,28 +66,29 @@ export default function Home({ navigation }: any) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 16,
+        padding: 20,
+        marginTop: 40,
     },
+
     title: {
         fontSize: 24,
         fontWeight: 'bold',
+        textAlign: 'center',
+        marginBottom: 20,
     },
-    Image: {
 
-    },
     card: {
         flexDirection: 'row',
         alignItems: 'center',
+        padding: 12,
         marginBottom: 10,
-        backgroundColor: "#f87777",
+        backgroundColor: '#f87777',
         borderRadius: 8,
     },
+
     loading: {
         flex: 1,
-        backgroundColor: "#f1111",
-        alignItems: "center",
-        justifyContent: "center"
-    }
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });
