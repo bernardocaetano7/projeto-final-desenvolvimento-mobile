@@ -75,33 +75,33 @@ export default function Detalhes({ route }: any) {
                 }}
                 style={styles.image}
             />
-            <View style={styles}>
-                <Text>ID: {pokemon.id}</Text>
+           
+                <Text style={styles.texto}>ID: {pokemon.id}</Text>
 
-                <Text>
+                <Text style={styles.texto}>
                     Altura: {pokemon.height}
                 </Text>
 
-                <Text>
+                <Text style={styles.texto}>
                     Peso: {pokemon.weight}
                 </Text>
 
-                <Text>
+                <Text style={styles.texto}>
                     Experiência Base: {pokemon.base_experience}
                 </Text>
 
-                <Text>
+                <Text style={styles.texto}>
                     Tipo: {pokemon.types
                         .map((tipo: any) => tipo.type.name)
                         .join(', ')}
                 </Text>
             
-            <Text>
+            <Text style={styles.texto}>
                 Habilidades: {pokemon.abilities
                     .map((habilidade: any) => habilidade.ability.name)
                     .join(', ')}
             </Text>
-</View>
+
             <StatusBar style="auto" />
         </View>
     );
